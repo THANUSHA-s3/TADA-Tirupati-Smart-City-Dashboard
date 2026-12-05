@@ -1,0 +1,924 @@
+
+/* TADA - Tirupati Smart City Dashboard */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #e87524;
+    --primary-dark: #bd5015;
+    --background: #f4f6fa;
+    --surface: #ffffff;
+    --text: #202c3c;
+    --muted: #64748b;
+    --border: #e7eaf0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(120deg, #c94f12, #f28a35);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px #00000018;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #fff4e9;
+    margin-top: 5px;
+}
+
+/* Main */
+
+main {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 24px;
+}
+
+/* Welcome section */
+
+.welcome {
+    background: var(--surface);
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.welcome h2 {
+    font-size: 26px;
+    color: var(--text);
+}
+
+.welcome p {
+    margin-top: 8px;
+    color: var(--muted);
+}
+
+/* Dashboard cards */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--surface);
+    padding: 26px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px #00000008;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow-wrap: anywhere;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px #00000012;
+}
+
+.card h3 {
+    font-size: 20px;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.card p {
+    margin-top: 11px;
+    color: #555f70;
+    font-size: 15px;
+}
+
+.card strong {
+    color: var(--primary-dark);
+}
+
+.card small {
+    display: block;
+    color: var(--muted);
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* Map */
+
+.map-section {
+    margin-top: 35px;
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.map-section h2 {
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+#map {
+    width: 100%;
+    height: 500px;
+    display: block;
+    background: #e5e7eb;
+    border-radius: 12px;
+    margin-top: 15px;
+    z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.leaflet-popup-content h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.leaflet-popup-content p {
+    margin: 6px 0;
+    color: #444;
+}
+
+/* Location popup */
+
+.location-popup {
+    min-width: 180px;
+    font-family: Arial, sans-serif;
+}
+
+.location-popup a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+/* Footer */
+
+footer {
+    margin-top: 35px;
+    padding: 24px;
+    text-align: center;
+    background: #202c3c;
+    color: white;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    main {
+        padding: 22px 18px;
+    }
+
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    main {
+        padding: 16px 12px;
+    }
+
+    .welcome {
+        padding: 20px;
+    }
+
+    .welcome h2 {
+        font-size: 22px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .map-section {
+        padding: 15px;
+    }
+
+    .map-section h2 {
+        font-size: 20px;
+    }
+
+    #map {
+        height: 380px;
+    }
+}
+.dashboard-clock {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff4e9;
+    border-left: 4px solid #e87524;
+    border-radius: 8px;
+}
+
+.dashboard-clock h3 {
+    color: #bd5015;
+    font-size: 24px;
+}
+
+.dashboard-clock p {
+    color: #64748b;
+    margin-top: 5px;
+}
+.map-search {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.map-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.map-search button {
+    padding: 12px 22px;
+    background: #e87524;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.map-search button:hover {
+    background: #bd5015;
+}
+
+#search-message {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 500px) {
+    .map-search button {
+        padding: 12px;
+    }
+}
+.map-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.filter-btn {
+    padding: 10px 16px;
+    border: 1px solid #e87524;
+    border-radius: 20px;
+    background: white;
+    color: #bd5015;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #e87524;
+    color: white;
+}
+.location-details {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #00000012;
+    border-left: 5px solid #e87524;
+}
+
+.location-details h3 {
+    color: #e87524;
+    margin-bottom: 12px;
+}
+
+.location-details p {
+    margin: 8px 0;
+    color: #444;
+    line-height: 1.5;
+}
+
+.location-details a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 16px;
+    background: #e87524;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+/* TADA Admin Analytics */
+
+.analytics-section {
+    margin-top: 35px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.analytics-section h2 {
+    color: #173b63;
+    margin-bottom: 8px;
+}
+
+.analytics-section p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.analytics-card {
+    padding: 22px;
+    background: #f1f6fc;
+    border-left: 5px solid #2878c7;
+    border-radius: 12px;
+}
+
+.analytics-card h3 {
+    color: #444;
+    font-size: 15px;
+}
+
+.analytics-card h1 {
+    color: #174f82;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+/* ===== TADA Professional Analytics Dashboard ===== */
+
+.analytics-section {
+    margin-top: 40px;
+    padding: 30px;
+    background: #f5f7fb;
+    border-radius: 18px;
+}
+
+.analytics-section h2 {
+    color: #173b63;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.analytics-section p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.analytics-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e5eaf1;
+    box-shadow: 0 5px 18px rgba(25, 55, 90, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analytics-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 24px rgba(25, 55, 90, 0.12);
+}
+
+.analytics-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.analytics-card h1 {
+    color: #173b63;
+    font-size: 36px;
+    margin-top: 15px;
+}
+
+.analytics-section .analytics-grid .analytics-card:nth-child(1) {
+    border-top: 4px solid #2878c7;
+}
+
+.analytics-section .analytics-grid .analytics-card:nth-child(2) {
+    border-top: 4px solid #16a085;
+}
+
+.analytics-section .analytics-grid .analytics-card:nth-child(3) {
+    border-top: 4px solid #e67e22;
+}
+
+.analytics-section .analytics-grid .analytics-card:nth-child(4) {
+    border-top: 4px solid #8e44ad;
+}
+
+.analytics-section .analytics-grid .analytics-card:nth-child(5) {
+    border-top: 4px solid #d35454;
+}
+
+@media (max-width: 600px) {
+    .analytics-section {
+        padding: 18px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   TADA SMART CITY - MODERN UI UPGRADE
+===================================== */
+
+body {
+    background: #f3f6fb;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #172b45;
+}
+
+/* Modern header */
+
+header {
+    background: linear-gradient(120deg, #102a43, #174f78);
+    padding: 35px 20px;
+    border-bottom: 4px solid #ed8735;
+}
+
+header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    color: #dceaf5;
+}
+
+/* Main welcome section */
+
+.welcome {
+    background: linear-gradient(120deg, #ffffff, #f1f7fc);
+    border: 1px solid #e1e9f2;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(16, 42, 67, 0.06);
+}
+
+.welcome h2 {
+    color: #173b63;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Clock */
+
+.dashboard-clock {
+    background: #fff7ef;
+    border-left: 5px solid #ed8735;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 22px;
+}
+
+.dashboard-clock h3 {
+    color: #c45d1d;
+    font-size: 26px;
+}
+
+/* Information cards */
+
+.dashboard {
+    gap: 24px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e5ebf2;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 6px 22px rgba(16, 42, 67, 0.06);
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(16, 42, 67, 0.12);
+    border-color: #d2e1ef;
+}
+
+.card h3 {
+    color: #173b63;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.card p {
+    color: #536579;
+    line-height: 1.7;
+}
+
+.card strong {
+    color: #d66c26;
+}
+
+/* Map section */
+
+.map-section {
+    margin-top: 38px;
+    padding: 28px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e5ebf2;
+    box-shadow: 0 6px 22px rgba(16, 42, 67, 0.06);
+}
+
+.map-section h2 {
+    color: #173b63;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+#map {
+    border-radius: 14px;
+    border: 1px solid #dce5ef;
+}
+
+/* Search bar */
+
+.map-search input {
+    border: 1px solid #d5dfeb;
+    border-radius: 10px;
+    padding: 14px;
+    outline: none;
+}
+
+.map-search input:focus {
+    border-color: #2878b8;
+    box-shadow: 0 0 0 3px rgba(40, 120, 184, 0.12);
+}
+
+.map-search button {
+    background: #174f78;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.map-search button:hover {
+    background: #102a43;
+}
+
+/* Category filters */
+
+.filter-btn {
+    border-color: #174f78;
+    color: #174f78;
+    border-radius: 22px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #174f78;
+    color: white;
+}
+
+/* Location details */
+
+.location-details {
+    border-left: 5px solid #ed8735;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(16, 42, 67, 0.08);
+}
+
+.location-details h3 {
+    color: #174f78;
+}
+
+.location-details a {
+    background: #174f78;
+    border-radius: 8px;
+}
+
+.location-details a:hover {
+    background: #102a43;
+}
+
+/* Analytics */
+
+.analytics-section {
+    background: #ffffff;
+    border: 1px solid #e5ebf2;
+    border-radius: 18px;
+    box-shadow: 0 6px 22px rgba(16, 42, 67, 0.06);
+}
+
+.analytics-section h2 {
+    color: #173b63;
+}
+
+.analytics-card {
+    border-radius: 14px;
+    background: #f7f9fc;
+    box-shadow: 0 4px 14px rgba(16, 42, 67, 0.05);
+}
+
+.analytics-card h1 {
+    color: #174f78;
+}
+
+/* Footer */
+
+footer {
+    background: #102a43;
+    color: #e6eef5;
+    padding: 28px 20px;
+    border-top: 4px solid #ed8735;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .welcome {
+        padding: 20px;
+    }
+
+    .card {
+        padding: 21px;
+    }
+
+    .map-section {
+        padding: 16px;
+    }
+
+    #map {
+        height: 380px;
+    }
+
+    .map-search {
+        flex-direction: column;
+    }
+
+    .map-search button {
+        width: 100%;
+    }
+}
+
+
+/* TADA FINAL UI POLISH */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f1f5f9;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+main {
+    max-width: 1450px;
+    padding: 35px 28px;
+}
+
+.welcome {
+    border-radius: 20px;
+    padding: 32px;
+    background: linear-gradient(135deg, #ffffff, #edf5fc);
+}
+
+.dashboard {
+    gap: 26px;
+}
+
+.card {
+    position: relative;
+    border-radius: 20px;
+    padding: 30px;
+    min-width: 0;
+}
+
+.card:nth-child(1) {
+    border-top: 4px solid #2878c7;
+}
+
+.card:nth-child(2) {
+    border-top: 4px solid #e87524;
+}
+
+.card:nth-child(3) {
+    border-top: 4px solid #16a085;
+}
+
+.card:nth-child(4) {
+    border-top: 4px solid #8e44ad;
+}
+
+.card h3 {
+    margin-bottom: 18px;
+}
+
+.card p {
+    line-height: 1.8;
+}
+
+.dashboard-clock {
+    border-radius: 14px;
+    background: linear-gradient(120deg, #fff7ed, #ffedd5);
+}
+
+.map-section {
+    border-radius: 20px;
+    padding: 30px;
+}
+
+#map {
+    height: 520px;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.filter-btn {
+    padding: 11px 19px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    transform: translateY(-2px);
+}
+
+.map-search input {
+    min-height: 46px;
+}
+
+.map-search button {
+    min-height: 46px;
+}
+
+.location-details {
+    border-radius: 16px;
+}
+
+footer {
+    margin-top: 45px;
+    padding: 30px;
+}
+
+@media (max-width: 700px) {
+    main {
+        padding: 18px 12px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    #map {
+        height: 380px;
+    }
+}
+
+/* Responsive images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    main {
+        width: 100%;
+        padding: 18px 14px;
+    }
+
+    header {
+        padding: 24px 12px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .welcome,
+    .card,
+    .map-section,
+    .analytics-section {
+        padding: 18px;
+    }
+
+    .map-search {
+        flex-direction: column;
+    }
+
+    .map-search input,
+    .map-search button {
+        width: 100%;
+    }
+
+    .map-filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 9px 13px;
+    }
+
+    #map {
+        height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+
+    .dashboard-clock h3 {
+        font-size: 21px;
+    }
+
+    #map {
+        height: 300px;
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .location-details {
+        padding: 15px;
+    }
+}

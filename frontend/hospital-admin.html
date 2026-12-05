@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TADA - Hospital Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 24px; color: #222; }
+        .container { max-width: 900px; margin: auto; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .panel, .record { background: white; padding: 20px; margin: 18px 0; border-radius: 10px; box-shadow: 0 2px 8px #00000012; }
+        input, select { width: 100%; padding: 11px; margin: 8px 0 14px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; }
+        button { padding: 10px 15px; border: 0; border-radius: 6px; cursor: pointer; background: #1769aa; color: white; margin: 4px; }
+        button.delete { background: #c0392b; }
+        button.cancel { background: #666; }
+        .record { border-left: 4px solid #1769aa; }
+        .message { font-weight: bold; }
+        .muted { color: #666; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top">
+        <h1>TADA - Hospital Management</h1>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="panel">
+        <h2 id="form-title">Add Hospital Information</h2>
+        <form id="hospital-form">
+            <label>Hospital Name</label>
+            <input id="name" placeholder="Enter hospital name" required>
+
+            <label>Location</label>
+            <input id="location" placeholder="Enter hospital location" required>
+<label>Latitude</label>
+<input type="number" step="any" id="latitude" placeholder="Latitude">
+
+<label>Longitude</label>
+<input type="number" step="any" id="longitude" placeholder="Longitude">
+            <label>Hospital Type</label>
+            <select id="type" required>
+                <option value="Government Hospital">Government Hospital</option>
+                <option value="Private Hospital">Private Hospital</option>
+                <option value="Medical Institute">Medical Institute</option>
+                <option value="Emergency Care">Emergency Care</option>
+            </select>
+
+            <label>Emergency Number</label>
+            <input id="emergencyNumber" value="108" required>
+
+            <label>Information Source</label>
+            <input id="source" placeholder="Example: Official hospital website / verified manually" required>
+
+            <button type="submit" id="save-button">Save Hospital Information</button>
+            <button type="button" class="cancel" id="cancel-button" hidden onclick="resetForm()">Cancel Edit</button>
+        </form>
+        <p id="message" class="message"></p>
+    </div>
+
+    <h2>Saved Hospital Records</h2>
+    <div id="hospital-records">Loading records...</div>
+</div>
+
+<script>
+const API_URL = "http://localhost:5000/api/hospitals";
+const token = sessionStorage.getItem("tadaAdminToken");
+let editingId = null;
+
+if (!token) window.location.href = "login.html";
+
+function logout() {
+    sessionStorage.removeItem("tadaAdminToken");
+    window.location.href = "login.html";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+    })[char]);
+}
+
+async function loadRecords() {
+    const container = document.getElementById("hospital-records");
+    try {
+        const response = await fetch(`${API_URL}/all`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        const records = await response.json();
+        if (!response.ok) throw new Error(records.message || "Could not load records");
+
+        if (!records.length) {
+            container.innerHTML = "<p>No hospital records available.</p>";
+            return;
+        }
+
+        container.innerHTML = records.map(record => `
+            <div class="record">
+                <h3>${escapeHTML(record.name)}</h3>
+                <p><b>Location:</b> ${escapeHTML(record.location)}</p>
+                <p><b>Type:</b> ${escapeHTML(record.type)}</p>
+                <p><b>Emergency number:</b> ${escapeHTML(record.emergencyNumber || "108")}</p>
+                <p><b>Source:</b> ${escapeHTML(record.source)}</p>
+                <p class="muted">Updated: ${record.lastUpdated ? new Date(record.lastUpdated).toLocaleString() : "Not available"}</p>
+                <button onclick="editRecord('${record._id}')">Edit</button>
+                <button class="delete" onclick="deleteRecord('${record._id}')">Delete</button>
+            </div>
+        `).join("");
+    } catch (error) {
+        container.textContent = error.message;
+    }
+}
+
+async function editRecord(id) {
+    document.getElementById("latitude").value = record.latitude ?? "";
+document.getElementById("longitude").value = record.longitude ?? "";
+    try {
+        const response = await fetch(`${API_URL}/all`, {
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        const records = await response.json();
+        if (!response.ok) throw new Error(records.message || "Could not load record");
+        const record = records.find(item => item._id === id);
+        if (!record) throw new Error("Hospital record not found");
+
+        editingId = id;
+        document.getElementById("name").value = record.name || "";
+        document.getElementById("location").value = record.location || "";
+        document.getElementById("type").value = record.type || "Government Hospital";
+        document.getElementById("emergencyNumber").value = record.emergencyNumber || "108";
+        document.getElementById("source").value = record.source || "";
+        document.getElementById("form-title").textContent = "Edit Hospital Information";
+        document.getElementById("save-button").textContent = "Update Hospital Information";
+        document.getElementById("cancel-button").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function deleteRecord(id) {
+    if (!confirm("Are you sure you want to delete this hospital record?")) return;
+    try {
+        const response = await fetch(`${API_URL}/${id}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${token}` }
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Delete failed");
+        alert(result.message);
+        if (editingId === id) resetForm();
+        loadRecords();
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+function resetForm() {
+    document.getElementById("latitude").value = "";
+document.getElementById("longitude").value = "";
+    editingId = null;
+    document.getElementById("hospital-form").reset();
+    document.getElementById("emergencyNumber").value = "108";
+    document.getElementById("form-title").textContent = "Add Hospital Information";
+    document.getElementById("save-button").textContent = "Save Hospital Information";
+    document.getElementById("cancel-button").hidden = true;
+}
+
+document.getElementById("hospital-form").addEventListener("submit", async event => {
+    event.preventDefault();
+   const data = {
+    name: document.getElementById("name").value.trim(),
+    location: document.getElementById("location").value.trim(),
+    latitude: document.getElementById("latitude").value === ""
+        ? null : Number(document.getElementById("latitude").value),
+    longitude: document.getElementById("longitude").value === ""
+        ? null : Number(document.getElementById("longitude").value),
+    type: document.getElementById("type").value,
+    emergencyNumber: document.getElementById("emergencyNumber").value.trim(),
+    source: document.getElementById("source").value.trim()
+};
+    const url = editingId ? `${API_URL}/${editingId}` : API_URL;
+    const method = editingId ? "PUT" : "POST";
+
+    try {
+        const response = await fetch(url, {
+            method,
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "Could not save hospital information");
+
+        resetForm();
+        document.getElementById("message").textContent =
+            result.message || "Hospital information saved successfully";
+        loadRecords();
+    } catch (error) {
+        document.getElementById("message").textContent = error.message;
+    }
+});
+
+loadRecords();
+</script>
+</body>
+</html>

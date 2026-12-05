@@ -1,0 +1,25 @@
+
+.location-popup {
+    min-width: 180px;
+    font-family: Arial, sans-serif;
+}
+
+.location-popup h3 {
+    color: #e87524;
+    margin-bottom: 10px;
+}
+
+.location-popup p {
+    margin: 7px 0;
+    line-height: 1.4;
+}
+
+.location-popup a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #e87524;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}

@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TADA - Tirupati Smart City Dashboard</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🌍 TADA Smart City</h1>
+        <p>Tirupati Tourism & Infrastructure Dashboard</p>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+    <h2>Welcome to Tirupati</h2>
+    <p>Explore temple information, traffic, transport and emergency facilities.</p>
+
+    <div class="dashboard-clock">
+        <h3 id="current-time">Loading time...</h3>
+        <p id="current-date">Loading date...</p>
+    </div>
+</section>
+
+<!-- Dashboard Cards -->
+<section class="dashboard">
+
+    <div class="card">
+        <h3>🙏 Darshan Status</h3>
+        <div id="darshan-live-data">Loading Darshan information...</div>
+    </div>
+
+    <div class="card">
+        <h3>🚗 Ghat Road Traffic</h3>
+        <div id="traffic-live-data">Loading traffic information...</div>
+    </div>
+
+    <div class="card">
+        <h3>🚌 Bus Information</h3>
+        <div id="bus-live-data">Loading bus information...</div>
+    </div>
+
+    <div class="card">
+        <h3>🏥 Emergency Hospitals</h3>
+        <div id="hospital-live-data">Loading hospital information...</div>
+    </div>
+
+</section>
+
+
+        <!-- Map Section -->
+       <section class="map-section">
+    <h2>📍 Tirupati Interactive Map</h2>
+<div class="map-filters">
+    <button class="filter-btn active" data-category="All">All Locations</button>
+    <button class="filter-btn" data-category="Tourism">Tourism</button>
+    <button class="filter-btn" data-category="Transport">Transport</button>
+    <button class="filter-btn" data-category="Healthcare">Healthcare</button>
+    <button class="filter-btn" data-category="Infrastructure">Infrastructure</button>
+</div>
+    <div class="map-search">
+        <input
+            type="text"
+            id="location-search"
+            placeholder="Search Tirupati locations..."
+        >
+        <button id="search-location">Search</button>
+    </div>
+
+    <p id="search-message"></p>
+
+    <div id="map"></div>
+    <div id="location-details" class="location-details">
+    <h3>Location Details</h3>
+    <p>Select a map marker to view information.</p>
+</div>
+</section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            TADA Smart City Problem Solver |
+            Project Development
+        </p>
+    </footer>
+
+    <!-- Leaflet JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <!-- Application JavaScript: Include only once -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

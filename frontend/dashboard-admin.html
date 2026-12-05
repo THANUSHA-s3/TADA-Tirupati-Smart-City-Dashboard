@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TADA Admin Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #243b53;
+        }
+
+        header {
+            background: #243b53;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #dbeafe;
+        }
+
+        button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout {
+            background: #dc3545;
+            color: white;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        .card p {
+            color: #64748b;
+            min-height: 40px;
+        }
+
+        .open-btn {
+            background: #a33d27;
+            color: white;
+            width: 100%;
+        }
+
+        .open-btn:hover {
+            background: #812f20;
+        }
+
+        @media (max-width: 600px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>TADA Smart City</h1>
+            <p>Administration Dashboard</p>
+        </div>
+
+        <button class="logout" onclick="logoutAdmin()">
+            Logout
+        </button>
+    </header>
+
+    <main>
+
+        <div class="welcome">
+            <h2>Welcome, Administrator!</h2>
+            <p>Manage Tirupati tourism and infrastructure information.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>🛕 Darshan Management</h2>
+                <p>Manage Tirumala darshan status and waiting time.</p>
+                <button class="open-btn"
+                    onclick="openPage('admin.html')">
+                    Manage Darshan
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>🚗 Traffic Management</h2>
+                <p>Update Ghat Road traffic and travel information.</p>
+                <button class="open-btn"
+                    onclick="openPage('traffic-admin.html')">
+                    Manage Traffic
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>🚌 Bus Management</h2>
+                <p>Manage Tirupati to Tirumala bus information.</p>
+                <button class="open-btn"
+                    onclick="openPage('bus-admin.html')">
+                    Manage Buses
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>🏥 Hospital Management</h2>
+                <p>Manage emergency hospital information.</p>
+                <button class="open-btn"
+                    onclick="openPage('hospital-admin.html')">
+                    Manage Hospitals
+                </button>
+            </div>
+
+<div class="analytics-section">
+    <h2>📊 TADA Dashboard Analytics</h2>
+    <p>Overview of Smart City management data</p>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <h3>Total Locations</h3>
+            <h1 id="totalLocations">--</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Darshan Records</h3>
+            <h1 id="totalDarshan">--</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Traffic Records</h3>
+            <h1 id="totalTraffic">--</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Bus Records</h3>
+            <h1 id="totalBuses">--</h1>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Hospital Records</h3>
+            <h1 id="totalHospitals">--</h1>
+        </div>
+
+    </div>
+</div>
+
+        </div>
+
+<!-- Analytics Charts -->
+<div class="charts-section">
+
+    <h2>📈 Smart City Data Visualization</h2>
+
+    <div class="charts-grid">
+
+        <div class="chart-card">
+            <h3>Location Category Distribution</h3>
+            <canvas id="locationChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Management Records Overview</h3>
+            <canvas id="managementChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script>
+    // Check admin login
+    if (!sessionStorage.getItem("tadaAdminToken")) {
+        window.location.href = "login.html";
+    }
+
+    function openPage(page) {
+        window.location.href = page;
+    }
+
+    function logoutAdmin() {
+        sessionStorage.removeItem("tadaAdminToken");
+        window.location.href = "login.html";
+    }
+
+    // Load dashboard analytics
+   
+async function loadAnalytics() {
+    try {
+        const token = sessionStorage.getItem("tadaAdminToken");
+
+        const response = await fetch(
+            "http://localhost:5000/api/admin/analytics",
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load analytics");
+        }
+
+        const result = await response.json();
+
+        document.getElementById("totalLocations").textContent = result.totalLocations;
+        document.getElementById("totalDarshan").textContent = result.totalDarshan;
+        document.getElementById("totalTraffic").textContent = result.totalTraffic;
+        document.getElementById("totalBuses").textContent = result.totalBuses;
+        document.getElementById("totalHospitals").textContent = result.totalHospitals;
+
+    } catch (error) {
+        console.error("Analytics error:", error);
+    }
+}
+
+    loadAnalytics();
+    setInterval(loadAnalytics, 30000);
+
+// Store chart instances
+let locationChartInstance = null;
+let managementChartInstance = null;
+
+// Read record count from API response
+function getRecords(result) {
+    if (Array.isArray(result)) return result;
+    if (Array.isArray(result.data)) return result.data;
+    return [];
+}
+
+// Load and display charts
+async function loadCharts() {
+    try {
+        // Fetch location data
+        const locationResponse = await fetch(
+            "http://localhost:5000/api/locations"
+        );
+
+        const locationResult = await locationResponse.json();
+        const locations = getRecords(locationResult);
+
+        // Count locations by category
+        const categories = {};
+
+        locations.forEach(location => {
+            const category = location.category || "Other";
+            categories[category] = (categories[category] || 0) + 1;
+        });
+
+        // Location pie chart
+        if (locationChartInstance) {
+            locationChartInstance.destroy();
+        }
+
+        locationChartInstance = new Chart(
+            document.getElementById("locationChart"),
+            {
+                type: "pie",
+                data: {
+                    labels: Object.keys(categories),
+                    datasets: [{
+                        data: Object.values(categories),
+                        backgroundColor: [
+                            "#2878c7",
+                            "#16a085",
+                            "#e67e22",
+                            "#8e44ad",
+                            "#d35454"
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true
+                }
+            }
+        );
+
+       
+        // Fetch management analytics
+        const token = sessionStorage.getItem("tadaAdminToken");
+
+        const analyticsResponse = await fetch(
+            "http://localhost:5000/api/admin/analytics",
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        if (!analyticsResponse.ok) {
+            throw new Error("Unable to load management analytics");
+        }
+
+        const analyticsResult = await analyticsResponse.json();
+
+        const endpoints = [
+            { name: "Darshan", count: analyticsResult.totalDarshan },
+            { name: "Traffic", count: analyticsResult.totalTraffic },
+            { name: "Buses", count: analyticsResult.totalBuses },
+            { name: "Hospitals", count: analyticsResult.totalHospitals }
+        ];
+
+        const counts = endpoints.map(item => item.count); 
+        // Management bar chart
+        if (managementChartInstance) {
+            managementChartInstance.destroy();
+        }
+
+        managementChartInstance = new Chart(
+            document.getElementById("managementChart"),
+            {
+                type: "bar",
+                data: {
+                    labels: endpoints.map(item => item.name),
+                    datasets: [{
+                        label: "Total Records",
+                        data: counts,
+                        backgroundColor: [
+                            "#16a085",
+                            "#e67e22",
+                            "#2878c7",
+                            "#8e44ad"
+                        ],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            }
+        );
+
+    } catch (error) {
+        console.error("Chart loading error:", error);
+    }
+}
+
+loadCharts();
+setInterval(loadCharts, 30000);
+
+</script>
